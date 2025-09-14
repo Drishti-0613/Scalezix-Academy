@@ -48,8 +48,10 @@ export function DashboardSidebar() {
                   disabled={item.disabled}
                   className={cn(item.disabled && "cursor-not-allowed opacity-50")}
                 >
-                  <item.icon />
-                  <span>{item.title}</span>
+                  <>
+                    <item.icon />
+                    <span>{item.title}</span>
+                  </>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
