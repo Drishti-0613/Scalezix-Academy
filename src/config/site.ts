@@ -15,6 +15,8 @@ import {
   User,
   Search,
   BookCopy,
+  MonitorPlay,
+  BookMarked
 } from "lucide-react";
 import { NavItem } from "@/types";
 
@@ -198,6 +200,92 @@ export const sidebarNav: NavItem[] = [
     roles: ["Admin", "Super Admin"],
   },
   {
+    title: "Course Management",
+    href: "/dashboard/admin/courses",
+    icon: BookMarked,
+    roles: ["Admin", "Super Admin"],
+  },
+  {
+    title: "Assessments Monitoring",
+    href: "/dashboard/admin/assessments",
+    icon: ClipboardCheck,
+    roles: ["Admin", "Super Admin"],
+    items: [
+        {
+            title: "Assignments",
+            href: "/dashboard/admin/assessments/assignments",
+            icon: FileText,
+            roles: ["Admin", "Super Admin"],
+        },
+        {
+            title: "Quizzes",
+            href: "/dashboard/admin/assessments/quizzes",
+            icon: GraduationCap,
+            roles: ["Admin", "Super Admin"],
+        }
+    ]
+  },
+  {
+    title: "Classes Monitoring",
+    href: "/dashboard/admin/classes",
+    icon: MonitorPlay,
+    roles: ["Admin", "Super Admin"],
+    items: [
+        {
+            title: "Live Classes",
+            href: "/dashboard/admin/classes/live",
+            icon: Video,
+            roles: ["Admin", "Super Admin"],
+        },
+        {
+            title: "Recordings",
+            href: "/dashboard/admin/classes/recordings",
+            icon: BookCopy,
+            roles: ["Admin", "Super Admin"],
+        }
+    ]
+  },
+  {
+    title: "Engagement Monitoring",
+    href: "/dashboard/admin/engagement",
+    icon: MessageSquare,
+    roles: ["Admin", "Super Admin"],
+    items: [
+        {
+            title: "Discussions",
+            href: "/dashboard/admin/engagement/discussions",
+            icon: MessageSquare,
+            roles: ["Admin", "Super Admin"],
+        },
+        {
+            title: "Resources",
+            href: "/dashboard/admin/engagement/resources",
+            icon: FileText,
+            roles: ["Admin", "Super Admin"],
+        }
+    ]
+  },
+  {
+    title: "Platform Administration",
+    href: "/dashboard/admin/administration",
+    icon: Settings,
+    roles: ["Admin", "Super Admin"],
+    items: [
+      {
+        title: "Certificates",
+        href: "/dashboard/admin/administration/certificates",
+        icon: BadgeCheck,
+        roles: ["Admin", "Super Admin"],
+      },
+      {
+        title: "Reports",
+        href: "/dashboard/admin/administration/reports",
+        icon: BarChart,
+        roles: ["Admin", "Super Admin"],
+      },
+    ],
+  },
+  {
     title: "Theme Customizer",
     href: "/dashboard/admin/theme-customization",
     icon: Palette,
@@ -209,7 +297,7 @@ export const sidebarNav: NavItem[] = [
     icon: Settings,
     roles: ["Super Admin"],
   },
-    {
+  {
     title: "Profile",
     href: "/dashboard/profile",
     icon: User,
