@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "Total Students",
+      "imageUrl": "https://picsum.photos/seed/users/600/400",
+      "imageHint": "students classroom"
+    },
+    {
+      "id": "2",
+      "description": "Active Courses",
+      "imageUrl": "https://picsum.photos/seed/courses/600/400",
+      "imageHint": "online learning"
+    },
+    {
+      "id": "3",
+      "description": "Total Revenue",
+      "imageUrl": "https://picsum.photos/seed/revenue/600/400",
+      "imageHint": "finance chart"
+    },
+    {
+      "id": "4",
+      "description": "Certificates Issued",
+      "imageUrl": "https://picsum.photos/seed/certificates/600/400",
+      "imageHint": "certificate diploma"
+    }
+  ]
 }
