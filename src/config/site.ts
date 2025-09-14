@@ -16,7 +16,10 @@ import {
   Search,
   BookCopy,
   MonitorPlay,
-  BookMarked
+  BookMarked,
+  ShieldCheck,
+  DollarSign,
+  CreditCard
 } from "lucide-react";
 import { NavItem } from "@/types";
 
@@ -291,11 +294,45 @@ export const sidebarNav: NavItem[] = [
     icon: Palette,
     roles: ["Admin", "Super Admin"],
   },
-  {
-    title: "Platform Settings",
-    href: "/dashboard/settings",
-    icon: Settings,
+    {
+    title: "Super Admin",
+    href: "/dashboard/super-admin",
+    icon: ShieldCheck,
     roles: ["Super Admin"],
+    items: [
+      {
+        title: "Finance",
+        href: "/dashboard/super-admin/finance",
+        icon: DollarSign,
+        roles: ["Super Admin"],
+        items: [
+           {
+            title: "Revenue",
+            href: "/dashboard/super-admin/finance/revenue",
+            icon: DollarSign,
+            roles: ["Super Admin"],
+          },
+          {
+            title: "Billing",
+            href: "/dashboard/super-admin/finance/billing",
+            icon: CreditCard,
+            roles: ["Super Admin"],
+          },
+        ]
+      },
+      {
+        title: "Security",
+        href: "/dashboard/super-admin/security",
+        icon: ShieldCheck,
+        roles: ["Super Admin"],
+      },
+       {
+        title: "Settings",
+        href: "/dashboard/settings",
+        icon: Settings,
+        roles: ["Super Admin"],
+      },
+    ],
   },
   {
     title: "Profile",
