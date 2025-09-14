@@ -22,12 +22,19 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
   const { user, logout } = useUser();
   const [openItems, setOpenItems] = useState<string[]>([]);
+
+  useEffect(() => {
+    const activeParent = sidebarNav.find(item => item.items && item.items.some(subItem => pathname.startsWith(subItem.href)));
+    if (activeParent && !openItems.includes(activeParent.title)) {
+      setOpenItems(prev => [...prev, activeParent.title]);
+    }
+  }, [pathname]);
 
   if (!user) return null;
 
