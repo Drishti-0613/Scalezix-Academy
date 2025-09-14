@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Palette } from "lucide-react";
+import { Palette, ChevronDown } from "lucide-react";
 
 import { useUser } from "@/hooks/use-user";
 import { cn } from "@/lib/utils";
@@ -17,12 +17,25 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Button } from "../ui/button";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import { useState } from "react";
 
 export function DashboardSidebar() {
   const pathname = usePathname();
   const { user, logout } = useUser();
+  const [openItems, setOpenItems] = useState<string[]>([]);
 
   if (!user) return null;
+
+  const toggleOpen = (title: string) => {
+    setOpenItems(prev =>
+      prev.includes(title) ? prev.filter(item => item !== title) : [...prev, title]
+    );
+  };
 
   const filteredNav = sidebarNav.filter(item =>
     item.roles.includes(user.role)
@@ -38,24 +51,59 @@ export function DashboardSidebar() {
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          {filteredNav.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === item.href}
-                  tooltip={item.title}
-                  disabled={item.disabled}
-                  className={cn(item.disabled && "cursor-not-allowed opacity-50")}
-                >
-                  <div>
-                    <item.icon />
-                    <span>{item.title}</span>
+          {filteredNav.map((item) =>
+            item.items && item.items.length > 0 ? (
+              <Collapsible key={item.href} open={openItems.includes(item.title)} onOpenChange={() => toggleOpen(item.title)}>
+                <CollapsibleTrigger asChild>
+                    <SidebarMenuButton
+                      variant="ghost"
+                      className="w-full justify-start"
+                      isActive={pathname.startsWith(item.href)}
+                    >
+                      <item.icon />
+                      <span>{item.title}</span>
+                      <ChevronDown className={cn("ml-auto h-4 w-4 transform transition-transform", openItems.includes(item.title) ? "rotate-180" : "")} />
+                    </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <div className="pl-8 py-1">
+                    {item.items.filter(subItem => subItem.roles.includes(user.role)).map((subItem) => (
+                      <SidebarMenuItem key={subItem.href} className="mb-1">
+                        <Link href={subItem.href} passHref>
+                          <SidebarMenuButton
+                            asChild
+                            variant="ghost"
+                            size="sm"
+                            className="w-full justify-start"
+                            isActive={pathname === subItem.href}
+                          >
+                           <div>
+                              <span>{subItem.title}</span>
+                            </div>
+                          </SidebarMenuButton>
+                        </Link>
+                      </SidebarMenuItem>
+                    ))}
                   </div>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
+                </CollapsibleContent>
+              </Collapsible>
+            ) : (
+              <SidebarMenuItem key={item.href}>
+                <Link href={item.href} passHref>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={pathname === item.href}
+                    tooltip={item.title}
+                  >
+                    <div>
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </div>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            )
+          )}
         </SidebarMenu>
       </SidebarContent>
        <SidebarFooter>
