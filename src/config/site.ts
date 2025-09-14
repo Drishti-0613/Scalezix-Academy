@@ -19,7 +19,8 @@ import {
   BookMarked,
   ShieldCheck,
   DollarSign,
-  CreditCard
+  CreditCard,
+  UserCog
 } from "lucide-react";
 import { NavItem } from "@/types";
 
@@ -206,25 +207,25 @@ export const sidebarNav: NavItem[] = [
     title: "Course Management",
     href: "/dashboard/admin/courses",
     icon: BookMarked,
-    roles: ["Admin", "Super Admin"],
+    roles: ["Admin"],
   },
   {
     title: "Assessments Monitoring",
     href: "/dashboard/admin/assessments",
     icon: ClipboardCheck,
-    roles: ["Admin", "Super Admin"],
+    roles: ["Admin"],
     items: [
         {
             title: "Assignments",
             href: "/dashboard/admin/assessments/assignments",
             icon: FileText,
-            roles: ["Admin", "Super Admin"],
+            roles: ["Admin"],
         },
         {
             title: "Quizzes",
             href: "/dashboard/admin/assessments/quizzes",
             icon: GraduationCap,
-            roles: ["Admin", "Super Admin"],
+            roles: ["Admin"],
         }
     ]
   },
@@ -232,19 +233,19 @@ export const sidebarNav: NavItem[] = [
     title: "Classes Monitoring",
     href: "/dashboard/admin/classes",
     icon: MonitorPlay,
-    roles: ["Admin", "Super Admin"],
+    roles: ["Admin"],
     items: [
         {
             title: "Live Classes",
             href: "/dashboard/admin/classes/live",
             icon: Video,
-            roles: ["Admin", "Super Admin"],
+            roles: ["Admin"],
         },
         {
             title: "Recordings",
             href: "/dashboard/admin/classes/recordings",
             icon: BookCopy,
-            roles: ["Admin", "Super Admin"],
+            roles: ["Admin"],
         }
     ]
   },
@@ -252,19 +253,19 @@ export const sidebarNav: NavItem[] = [
     title: "Engagement Monitoring",
     href: "/dashboard/admin/engagement",
     icon: MessageSquare,
-    roles: ["Admin", "Super Admin"],
+    roles: ["Admin"],
     items: [
         {
             title: "Discussions",
             href: "/dashboard/admin/engagement/discussions",
             icon: MessageSquare,
-            roles: ["Admin", "Super Admin"],
+            roles: ["Admin"],
         },
         {
             title: "Resources",
             href: "/dashboard/admin/engagement/resources",
             icon: FileText,
-            roles: ["Admin", "Super Admin"],
+            roles: ["Admin"],
         }
     ]
   },
@@ -272,19 +273,19 @@ export const sidebarNav: NavItem[] = [
     title: "Platform Administration",
     href: "/dashboard/admin/administration",
     icon: Settings,
-    roles: ["Admin", "Super Admin"],
+    roles: ["Admin"],
     items: [
       {
         title: "Certificates",
         href: "/dashboard/admin/administration/certificates",
         icon: BadgeCheck,
-        roles: ["Admin", "Super Admin"],
+        roles: ["Admin"],
       },
       {
         title: "Reports",
         href: "/dashboard/admin/administration/reports",
         icon: BarChart,
-        roles: ["Admin", "Super Admin"],
+        roles: ["Admin"],
       },
     ],
   },
@@ -300,6 +301,44 @@ export const sidebarNav: NavItem[] = [
     icon: ShieldCheck,
     roles: ["Super Admin"],
     items: [
+       {
+        title: "Admin Management",
+        href: "/dashboard/super-admin/admin-management",
+        icon: UserCog,
+        roles: ["Super Admin"],
+      },
+      {
+        title: "Platform",
+        href: "/dashboard/super-admin/platform",
+        icon: Settings,
+        roles: ["Super Admin"],
+        items: [
+           {
+            title: "Settings",
+            href: "/dashboard/super-admin/platform/settings",
+            icon: Settings,
+            roles: ["Super Admin"],
+          },
+          {
+            title: "Security",
+            href: "/dashboard/super-admin/security",
+            icon: ShieldCheck,
+            roles: ["Super Admin"],
+          },
+           {
+            title: "Certificates",
+            href: "/dashboard/super-admin/platform/certificates",
+            icon: BadgeCheck,
+            roles: ["Super Admin"],
+          },
+        ]
+      },
+      {
+        title: "Course Oversight",
+        href: "/dashboard/super-admin/course-oversight",
+        icon: BookMarked,
+        roles: ["Super Admin"],
+      },
       {
         title: "Finance",
         href: "/dashboard/super-admin/finance",
@@ -318,18 +357,18 @@ export const sidebarNav: NavItem[] = [
             icon: CreditCard,
             roles: ["Super Admin"],
           },
+          {
+            title: "Payments",
+            href: "/dashboard/super-admin/finance/payments",
+            icon: CreditCard,
+            roles: ["Super Admin"],
+          },
         ]
       },
       {
-        title: "Security",
-        href: "/dashboard/super-admin/security",
-        icon: ShieldCheck,
-        roles: ["Super Admin"],
-      },
-       {
-        title: "Settings",
-        href: "/dashboard/settings",
-        icon: Settings,
+        title: "Analytics",
+        href: "/dashboard/super-admin/analytics",
+        icon: BarChart,
         roles: ["Super Admin"],
       },
     ],
