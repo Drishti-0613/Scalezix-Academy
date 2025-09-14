@@ -13,6 +13,8 @@ import {
   BadgeCheck,
   BarChart,
   User,
+  Search,
+  BookCopy,
 } from "lucide-react";
 import { NavItem } from "@/types";
 
@@ -38,6 +40,70 @@ export const sidebarNav: NavItem[] = [
     href: "/dashboard/courses",
     icon: BookOpen,
     roles: ["Student", "Instructor"],
+  },
+  {
+    title: "Browse Courses",
+    href: "/dashboard/courses/browse",
+    icon: Search,
+    roles: ["Student"],
+  },
+  {
+    title: "Assessments",
+    href: "/dashboard/student/assessments",
+    icon: ClipboardCheck,
+    roles: ["Student"],
+    items: [
+      {
+        title: "Assignments",
+        href: "/dashboard/student/assessments/assignments",
+        icon: FileText,
+        roles: ["Student"],
+      },
+      {
+        title: "Quizzes",
+        href: "/dashboard/student/assessments/quizzes",
+        icon: GraduationCap,
+        roles: ["Student"],
+      },
+    ],
+  },
+  {
+    title: "Classes",
+    href: "/dashboard/student/classes",
+    icon: Video,
+    roles: ["Student"],
+    items: [
+      {
+        title: "Live Classes",
+        href: "/dashboard/student/classes/live",
+        icon: Video,
+        roles: ["Student"],
+      },
+      {
+        title: "Recordings",
+        href: "/dashboard/student/classes/recordings",
+        icon: BookCopy,
+        roles: ["Student"],
+      },
+    ],
+  },
+  {
+    title: "Discussions",
+    href: "/dashboard/student/discussions",
+    icon: MessageSquare,
+    roles: ["Student"],
+  },
+  {
+    title: "Certificates",
+    href: "/dashboard/student/certificates",
+    icon: BadgeCheck,
+    roles: ["Student"],
+  },
+  {
+    title: "Resources",
+    href: "/dashboard/student/resources",
+    icon: FileText,
+    roles: ["Student"],
   },
   {
     title: "Assessments",
