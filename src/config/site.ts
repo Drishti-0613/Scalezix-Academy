@@ -201,7 +201,7 @@ export const sidebarNav: NavItem[] = [
     title: "User Management",
     href: "/dashboard/users",
     icon: Users,
-    roles: ["Admin", "Super Admin"],
+    roles: ["Admin"],
   },
   {
     title: "Course Management",
@@ -295,83 +295,81 @@ export const sidebarNav: NavItem[] = [
     icon: Palette,
     roles: ["Admin", "Super Admin"],
   },
-    {
-    title: "Super Admin",
-    href: "/dashboard/super-admin",
-    icon: ShieldCheck,
+  {
+    title: "Admin Management",
+    href: "/dashboard/super-admin/admin-management",
+    icon: UserCog,
+    roles: ["Super Admin"],
+  },
+  {
+    title: "Platform",
+    href: "/dashboard/super-admin/platform",
+    icon: Settings,
     roles: ["Super Admin"],
     items: [
-       {
-        title: "Admin Management",
-        href: "/dashboard/super-admin/admin-management",
-        icon: UserCog,
-        roles: ["Super Admin"],
-      },
       {
-        title: "Platform",
-        href: "/dashboard/super-admin/platform",
+        title: "Settings",
+        href: "/dashboard/super-admin/platform/settings",
         icon: Settings,
         roles: ["Super Admin"],
-        items: [
-           {
-            title: "Settings",
-            href: "/dashboard/super-admin/platform/settings",
-            icon: Settings,
-            roles: ["Super Admin"],
-          },
-          {
-            title: "Security",
-            href: "/dashboard/super-admin/security",
-            icon: ShieldCheck,
-            roles: ["Super Admin"],
-          },
-           {
-            title: "Certificates",
-            href: "/dashboard/super-admin/platform/certificates",
-            icon: BadgeCheck,
-            roles: ["Super Admin"],
-          },
-        ]
       },
       {
-        title: "Course Oversight",
-        href: "/dashboard/super-admin/course-oversight",
-        icon: BookMarked,
+        title: "Security",
+        href: "/dashboard/super-admin/security",
+        icon: ShieldCheck,
         roles: ["Super Admin"],
       },
       {
-        title: "Finance",
-        href: "/dashboard/super-admin/finance",
+        title: "Certificates",
+        href: "/dashboard/super-admin/platform/certificates",
+        icon: BadgeCheck,
+        roles: ["Super Admin"],
+      },
+    ]
+  },
+  {
+    title: "User Management",
+    href: "/dashboard/super-admin/user-management",
+    icon: Users,
+    roles: ["Super Admin"],
+  },
+  {
+    title: "Course Oversight",
+    href: "/dashboard/super-admin/course-oversight",
+    icon: BookMarked,
+    roles: ["Super Admin"],
+  },
+  {
+    title: "Finance",
+    href: "/dashboard/super-admin/finance",
+    icon: DollarSign,
+    roles: ["Super Admin"],
+    items: [
+      {
+        title: "Revenue",
+        href: "/dashboard/super-admin/finance/revenue",
         icon: DollarSign,
         roles: ["Super Admin"],
-        items: [
-           {
-            title: "Revenue",
-            href: "/dashboard/super-admin/finance/revenue",
-            icon: DollarSign,
-            roles: ["Super Admin"],
-          },
-          {
-            title: "Billing",
-            href: "/dashboard/super-admin/finance/billing",
-            icon: CreditCard,
-            roles: ["Super Admin"],
-          },
-          {
-            title: "Payments",
-            href: "/dashboard/super-admin/finance/payments",
-            icon: CreditCard,
-            roles: ["Super Admin"],
-          },
-        ]
       },
       {
-        title: "Analytics",
-        href: "/dashboard/super-admin/analytics",
-        icon: BarChart,
+        title: "Billing",
+        href: "/dashboard/super-admin/finance/billing",
+        icon: CreditCard,
         roles: ["Super Admin"],
       },
-    ],
+      {
+        title: "Payments",
+        href: "/dashboard/super-admin/finance/payments",
+        icon: CreditCard,
+        roles: ["Super Admin"],
+      },
+    ]
+  },
+  {
+    title: "Analytics",
+    href: "/dashboard/super-admin/analytics",
+    icon: BarChart,
+    roles: ["Super Admin"],
   },
   {
     title: "Profile",
