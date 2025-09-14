@@ -29,14 +29,12 @@ export const sidebarNav: NavItem[] = [
     href: "/dashboard/courses",
     icon: BookOpen,
     roles: ["Student", "Instructor"],
-    disabled: true,
   },
   {
     title: "User Management",
     href: "/dashboard/users",
     icon: Users,
     roles: ["Admin", "Super Admin"],
-    disabled: true,
   },
   {
     title: "Theme Customizer",
@@ -49,6 +47,5 @@ export const sidebarNav: NavItem[] = [
     href: "/dashboard/settings",
     icon: Settings,
     roles: ["Super Admin"],
-    disabled: true,
   },
 ];
