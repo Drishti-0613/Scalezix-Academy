@@ -8,56 +8,45 @@
 # Testing
 /coverage
 
-# Next.js
+# Next.js build output
 /.next/
 /out/
 
 # Production
 /build
 
-# Misc
-.DS_Store
-*.pem
-
 # Vercel
 .vercel
 
-#- IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+# Static exports
+/export
 
-#- VSCode
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
+# Turborepo
+.turbo
 
-#- Docker
-.dockerignore
-docker-compose.yml
-docker-compose.dev.yml
-docker-compose.prod.yml
-
-#- Environment variables
+# dotenv
 .env
 .env*.local
 .env.development.local
 .env.test.local
 .env.production.local
+*.env
 
-# Log files
+# Misc
+.DS_Store
+*.pem
+
+# debug
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Lockfiles
-package-lock.json
-yarn.lock
-pnpm-lock.yaml
+# Editor directories and files
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
