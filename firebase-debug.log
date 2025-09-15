@@ -1,0 +1,99 @@
+[debug] [2025-09-15T03:39:40.502Z] ----------------------------------------------------------------------
+[debug] [2025-09-15T03:39:40.504Z] Command:       /nix/store/ws50yvm6vzlzf7jzz6n7xh4szddrack1-nodejs-20.19.1/bin/node /nix/store/wma3rvxxva78rqvnpja82nx5b3mclpxg-firebase-tools-14.15.2/lib/node_modules/firebase-tools/lib/bin/firebase.js init hosting
+[debug] [2025-09-15T03:39:40.505Z] CLI Version:   14.15.2
+[debug] [2025-09-15T03:39:40.505Z] Platform:      linux
+[debug] [2025-09-15T03:39:40.506Z] Node Version:  v20.19.1
+[debug] [2025-09-15T03:39:40.506Z] Time:          Mon Sep 15 2025 03:39:40 GMT+0000 (Coordinated Universal Time)
+[debug] [2025-09-15T03:39:40.506Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-15T03:39:40.509Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2025-09-15T03:39:40.559Z] No OAuth tokens found
+[debug] [2025-09-15T03:39:40.560Z] No OAuth tokens found
+[error] Failed to fetch Firebase Project from current Studio Workspace: Unable to refresh auth: not yet authenticated.
+[debug] [2025-09-15T03:39:40.566Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-15T03:39:41.670Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2025-09-15T03:39:41.671Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2025-09-15T03:40:14.082Z] Running auto auth
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /home/user/studio
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[info] i  If you want to create a project in a Google Cloud organization or folder, please use "firebase projects:create" instead, and return to this command when you've created the project. 
+[debug] [2025-09-15T03:41:07.771Z] No OAuth tokens found
+[debug] [2025-09-15T03:41:07.773Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2025-09-15T03:41:07.773Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"studio-4051586235-88805","name":"Scalezix Academy"}
+[debug] [2025-09-15T03:41:08.672Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 409
+[debug] [2025-09-15T03:41:08.672Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"error":{"code":409,"message":"Requested entity already exists","status":"ALREADY_EXISTS"}}
+[debug] [2025-09-15T03:41:08.682Z] FirebaseError: Request to https://cloudresourcemanager.googleapis.com/v1/projects had HTTP Error: 409, Requested entity already exists
+    at responseToError (/nix/store/wma3rvxxva78rqvnpja82nx5b3mclpxg-firebase-tools-14.15.2/lib/node_modules/firebase-tools/lib/responseToError.js:52:12)
+    at RetryOperation._fn (/nix/store/wma3rvxxva78rqvnpja82nx5b3mclpxg-firebase-tools-14.15.2/lib/node_modules/firebase-tools/lib/apiv2.js:312:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+[error] 
+[error] Error: Failed to create project because there is already a project with ID studio-4051586235-88805. Please try again with a unique project ID.
+[debug] [2025-09-15T03:41:33.582Z] ----------------------------------------------------------------------
+[debug] [2025-09-15T03:41:33.585Z] Command:       /nix/store/ws50yvm6vzlzf7jzz6n7xh4szddrack1-nodejs-20.19.1/bin/node /nix/store/wma3rvxxva78rqvnpja82nx5b3mclpxg-firebase-tools-14.15.2/lib/node_modules/firebase-tools/lib/bin/firebase.js init hosting
+[debug] [2025-09-15T03:41:33.586Z] CLI Version:   14.15.2
+[debug] [2025-09-15T03:41:33.586Z] Platform:      linux
+[debug] [2025-09-15T03:41:33.587Z] Node Version:  v20.19.1
+[debug] [2025-09-15T03:41:33.587Z] Time:          Mon Sep 15 2025 03:41:33 GMT+0000 (Coordinated Universal Time)
+[debug] [2025-09-15T03:41:33.587Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-09-15T03:41:33.595Z] No OAuth tokens found
+[debug] [2025-09-15T03:41:33.595Z] No OAuth tokens found
+[error] Failed to fetch Firebase Project from current Studio Workspace: Unable to refresh auth: not yet authenticated.
+[debug] [2025-09-15T03:41:33.601Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-15T03:41:33.601Z] > authorizing via signed-in user (drishtiagrawal2413@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  /home/user/studio
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] but for now we'll just set up a default project.
+[info] 
+[debug] [2025-09-15T03:41:36.123Z] No OAuth tokens found
+[debug] [2025-09-15T03:41:36.124Z] No OAuth tokens found
+[debug] [2025-09-15T03:41:36.125Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-15T03:41:36.125Z] > authorizing via signed-in user (drishtiagrawal2413@gmail.com)
+[debug] [2025-09-15T03:41:36.136Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects pageSize=100
+[debug] [2025-09-15T03:41:36.647Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects 200
+[debug] [2025-09-15T03:41:36.648Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects [omitted]
+[info] i  Using project studio-4051586235-88805 (Firebase app) 
+[info] 
+=== Hosting Setup
+[debug] [2025-09-15T03:41:50.090Z] No OAuth tokens found
+[debug] [2025-09-15T03:41:50.090Z] No OAuth tokens found
+[debug] [2025-09-15T03:41:50.090Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-09-15T03:41:50.091Z] > authorizing via signed-in user (drishtiagrawal2413@gmail.com)
+[debug] [2025-09-15T03:41:50.091Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/studio-4051586235-88805 [none]
+[debug] [2025-09-15T03:41:50.355Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/studio-4051586235-88805 200
+[debug] [2025-09-15T03:41:50.355Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/studio-4051586235-88805 {"projectId":"studio-4051586235-88805","projectNumber":"759734269297","displayName":"Firebase app","name":"projects/studio-4051586235-88805","resources":{"hostingSite":"studio-4051586235-88805"},"state":"ACTIVE","etag":"1_7475d3f4-8888-467e-8ce4-c7ae32fe88a3"}
+[info] 
+[info] Your public directory is the folder (relative to your project directory) that
+[info] will contain Hosting assets to be uploaded with firebase deploy. If you
+[info] have a build process for your assets, use your build's output directory.
+[info] 
